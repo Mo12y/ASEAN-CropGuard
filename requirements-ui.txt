@@ -1,0 +1,7 @@
+# 可选：浏览器端检查（D3 / test_ui_audit）
+# 不属于运行时依赖，也不进 requirements-dev.lock：playwright 需额外下载浏览器二进制
+# （约 150 MB），只在本机做 UI 截图/交互检查时才装。
+#   uv pip install -r requirements-ui.txt
+#   python -m playwright install chromium
+# 未安装时 tests/test_ui_audit.py 会明确 skip（"playwright 未安装"），不算失败。
+playwright==1.60.0

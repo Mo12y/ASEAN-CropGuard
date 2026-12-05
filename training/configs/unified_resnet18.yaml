@@ -1,0 +1,16 @@
+# EW 统一 ResNet18（分类 + 严重度双头）训练配置
+seed: 20261119
+img_size: 224
+batch_size: 64
+epochs: 20
+optimizer: adamw
+lr: 0.0003
+weight_decay: 0.0001
+scheduler: cosine
+early_stopping_patience: 5
+lambda_severity: 0.5
+num_workers: 4
+device: cuda
+data_dir: data_v5/processed
+out_dir: models_v5/unified
+mlflow_note: 不使用外部跟踪，指标写入 metrics.json / model_card.json

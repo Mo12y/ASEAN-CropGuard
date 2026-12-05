@@ -1,0 +1,15 @@
+dataset_id,country,region,lat,lon,crop,season_start_month,season_end_month,stage_days_min,stage_days_max,location_source,note
+paddy_doctor,India,Tamil Nadu,10.8,78.7,rice,8,1,7,14,region,Paddy Doctor
+padi_57k,Indonesia,Java,-6.9,107.6,rice,11,3,7,14,region,主季推定
+minhhungg,Vietnam,Mekong Delta,10.0,105.8,rice,11,4,7,14,region,冬春推定
+shivas86,India,West Bengal,22.6,88.4,rice,6,11,7,14,region,待核
+agml_india,India,India,20.6,78.9,rice,6,11,7,14,country,代表点
+agml_bd,Bangladesh,Dhaka,23.8,90.4,rice,11,5,7,14,region,Boro
+durian_v5,Vietnam,Binh Phuoc,11.5,106.6,durian,5,10,14,28,province,Mendeley pxzvksbwn
+durian_aleaf,Vietnam,Southeast,11.3,106.1,durian,5,10,14,28,region,ALEAF
+durian_vinhlong,Vietnam,Vinh Long,10.25,105.97,durian,5,10,14,28,province,跨域
+durian_zenodo_my,Malaysia,Perak,4.6,101.1,durian,4,11,14,28,region,Zenodo
+durian_cthng123,Vietnam,Southeast,11.3,106.1,durian,5,10,14,28,region,Kaggle
+philippines_rice,Philippines,Central Luzon,15.5,120.9,rice,6,10,7,14,region,Kaggle
+indonesia_rice,Indonesia,Southeast Sulawesi,-4.0,122.0,rice,9,9,7,14,province,2020-09 实拍
+multimodal_rice,Unknown,Unknown,0,0,rice,1,12,7,14,none,用自带 Timestamp

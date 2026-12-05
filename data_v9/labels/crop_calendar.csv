@@ -1,0 +1,78 @@
+﻿crop,country,region,window_type,start_mmdd,end_mmdd,source,confidence,source_level
+rice,Philippines,Central Luzon,sowing_wet,0501,0630,IRRI RKB / PhilRice,medium,L1
+rice,Philippines,Central Luzon,transplanting_wet,0601,0731,IRRI RKB / PhilRice,medium,L1
+rice,Philippines,Central Luzon,heading_wet,0901,1031,IRRI RKB / PhilRice,medium,L1
+rice,Philippines,Central Luzon,sowing_dry,1101,1231,IRRI RKB / PhilRice,medium,L1
+rice,Philippines,Central Luzon,transplanting_dry,1201,0131,IRRI RKB / PhilRice,medium,L1
+rice,Philippines,Central Luzon,heading_dry,0301,0430,IRRI RKB / PhilRice,medium,L1
+rice,India,Odisha,sowing_kharif,0601,0731,FAO GIEWS / ICAR,high,L1
+rice,India,Odisha,transplanting_kharif,0701,0831,FAO GIEWS / ICAR,high,L1
+rice,India,Odisha,heading_kharif,1001,1130,FAO GIEWS / ICAR,high,L1
+rice,Indonesia,Java,sowing,1101,1231,FAO GIEWS country rice calendar,high,L1
+rice,Indonesia,Java,transplanting,1201,0131,FAO GIEWS country rice calendar,high,L1
+rice,Indonesia,Java,heading,0301,0430,FAO GIEWS country rice calendar,high,L1
+rice,Vietnam,Mekong Delta,sowing_winter_spring,1101,1231,FAO GIEWS Viet Nam (vie0102e),high,L1
+rice,Vietnam,Mekong Delta,transplanting_winter_spring,1201,0131,FAO GIEWS Viet Nam (vie0102e),high,L1
+rice,Vietnam,Mekong Delta,heading_winter_spring,0301,0430,FAO GIEWS Viet Nam (vie0102e),high,L1
+rice,Vietnam,Mekong Delta,sowing_summer_autumn,0401,0531,FAO GIEWS country rice calendar,medium,L1
+rice,Vietnam,Mekong Delta,heading_summer_autumn,0701,0831,FAO GIEWS country rice calendar,medium,L1
+rice,Bangladesh,Gazipur,sowing_boro,1201,0131,FAO GIEWS country rice calendar,high,L1
+rice,Bangladesh,Gazipur,transplanting_boro,0101,0228,FAO GIEWS country rice calendar,high,L1
+rice,Bangladesh,Gazipur,heading_boro,0401,0531,FAO GIEWS country rice calendar,high,L1
+rice,Bangladesh,Gazipur,sowing_aman,0601,0731,FAO GIEWS country rice calendar,high,L1
+rice,Bangladesh,Gazipur,heading_aman,0915,1031,FAO GIEWS country rice calendar,high,L1
+rice,Thailand,Nakhon Sawan,sowing,0501,0731,FAO Thailand rice season (fao.org/3/Y4347E/y4347e1o.htm),high,L1
+rice,Thailand,Nakhon Sawan,transplanting,0601,0831,FAO Thailand rice season (fao.org/3/Y4347E/y4347e1o.htm),high,L1
+rice,Thailand,Nakhon Sawan,heading,1001,1130,FAO Thailand rice season (fao.org/3/Y4347E/y4347e1o.htm),high,L1
+rice,Myanmar,Ayeyarwady,sowing,0501,0630,FAO GIEWS Myanmar (mya0206e),high,L1
+rice,Myanmar,Ayeyarwady,transplanting,0601,0731,FAO GIEWS Myanmar (mya0206e),high,L1
+rice,Myanmar,Ayeyarwady,heading,1001,1130,FAO GIEWS Myanmar (mya0206e),high,L1
+coffee,Vietnam,Dak Lak,flowering,0101,0331,同纬度同气候带代理：越南 Dak Lak（MARD 公开日历未取得）,low,L3
+coffee,Vietnam,Dak Lak,fruiting,0401,0930,同纬度同气候带代理：越南 Dak Lak（MARD 公开日历未取得）,low,L3
+coffee,Vietnam,Dak Lak,harvest,1001,0228,同纬度同气候带代理：越南 Dak Lak（MARD 公开日历未取得）,low,L3
+coffee,Indonesia,East Java,flowering,0901,1031,USDA FAS Indonesia coffee semi-annual ID2025-0039,medium,L2
+coffee,Indonesia,East Java,fruiting,1101,0430,USDA FAS Indonesia coffee semi-annual ID2025-0039,medium,L2
+coffee,Indonesia,East Java,harvest,0501,0831,USDA FAS Indonesia coffee semi-annual ID2025-0039,high,L2
+coffee,Philippines,Batangas,flowering,0201,0430,PhilMech / DA Philippines coffee production guide,low,L1
+coffee,Philippines,Batangas,fruiting,0501,1031,PhilMech / DA Philippines coffee production guide,low,L1
+coffee,Philippines,Batangas,harvest,1101,0131,PhilMech / DA Philippines coffee production guide,low,L1
+coffee,Brazil,Minas Gerais,flowering,0901,1031,CONAB / USDA FAS Brazil coffee calendar,high,L2
+coffee,Brazil,Minas Gerais,fruiting,1101,0430,CONAB / USDA FAS Brazil coffee calendar,high,L2
+coffee,Brazil,Minas Gerais,harvest,0501,0901,CONAB / USDA FAS Brazil coffee calendar,high,L2
+coffee,Colombia,Caldas,flowering,0301,0430,USDA FAS Colombia coffee annual CO2026-0008,high,L2
+coffee,Colombia,Caldas,flowering_2,0901,1031,USDA FAS Colombia coffee annual CO2026-0008,high,L2
+coffee,Colombia,Caldas,fruiting,0501,0930,USDA FAS Colombia coffee annual CO2026-0008,medium,L2
+coffee,Colombia,Caldas,harvest_main,1001,1231,USDA FAS Colombia coffee annual CO2026-0008,high,L2
+coffee,Colombia,Caldas,harvest_mitaca,0401,0630,USDA FAS Colombia coffee annual CO2026-0008,high,L2
+banana,Philippines,Davao,rainy_season,0601,1130,同国邻近产区代理：PAGASA 气候常年值（L3 代理）,low,L3
+banana,Philippines,Davao,bunch_emergence,0101,1231,FAO / INIBAP banana phenology (perennial),medium,L1
+banana,Philippines,Davao,planting,0501,0630,DA Philippines banana production guide (rainy-season planting),medium,L1
+banana,Philippines,Davao,harvest,0601,1130,同国邻近产区代理：Davao 采收窗（L3 代理）,low,L3
+banana,Vietnam,Dong Nai,rainy_season,0501,1031,同国邻近产区代理：Dong Nai 雨季（L3 代理）,low,L3
+banana,Vietnam,Dong Nai,bunch_emergence,0901,1130,FAO / INIBAP banana phenology,low,L1
+banana,Vietnam,Dong Nai,planting,0201,0430,FAO / INIBAP banana production guide,medium,L1
+banana,Vietnam,Dong Nai,harvest,0501,1030,同国邻近产区代理：Dong Nai 采收窗（L3 代理）,low,L3
+banana,Malaysia,Johor,rainy_season,1101,0131,同纬度同气候带代理：Johor 雨季（L3 代理）,low,L3
+banana,Malaysia,Johor,bunch_emergence,0101,1231,FAO / INIBAP banana phenology (perennial),medium,L1
+banana,Malaysia,Johor,planting,0301,0530,FAO / INIBAP banana production guide,low,L1
+banana,Malaysia,Johor,harvest,1101,0131,同纬度同气候带代理：Johor 采收窗（L3 代理）,low,L3
+banana,Bangladesh,Gazipur,rainy_season,0601,0930,同国邻近产区代理：Gazipur 雨季（L3 代理）,low,L3
+banana,Bangladesh,Gazipur,bunch_emergence,0801,1031,FAO / INIBAP banana phenology,low,L1
+banana,Bangladesh,Gazipur,planting,0201,0331,FAO / INIBAP banana production guide,medium,L1
+banana,Bangladesh,Gazipur,harvest,0801,1031,同国邻近产区代理：Gazipur 采收窗（L3 代理）,low,L3
+banana,Guadeloupe,Basse-Terre,rainy_season,0701,1130,同纬度同气候带代理：Basse-Terre 雨季（L3 代理）,low,L3
+banana,Guadeloupe,Basse-Terre,bunch_emergence,0101,1231,FAO / INIBAP banana phenology (perennial),medium,L1
+banana,Guadeloupe,Basse-Terre,planting,0401,0630,FAO / INIBAP banana production guide,low,L1
+banana,Guadeloupe,Basse-Terre,harvest,0701,1130,同纬度同气候带代理：Basse-Terre 采收窗（L3 代理）,low,L3
+durian,Thailand,Chanthaburi,flower_bud,1201,0101,Thai DOAE durian calendar,medium,L1
+durian,Thailand,Chanthaburi,flowering,0101,0230,Thai DOAE durian calendar,medium,L1
+durian,Thailand,Chanthaburi,fruiting,0301,0630,Thai DOAE durian calendar,high,L1
+durian,Vietnam,Tien Giang,flower_bud,1101,1231,FAO AGRIS off-season durian Mekong Delta record,medium,L2
+durian,Vietnam,Tien Giang,flowering,1201,0131,FAO AGRIS off-season durian Mekong Delta record,medium,L2
+durian,Vietnam,Tien Giang,fruiting,0301,0630,FAO AGRIS off-season durian Mekong Delta record,high,L2
+durian,Malaysia,Sabah,flower_bud,0101,0230,DOA Malaysia durian production guide,low,L1
+durian,Malaysia,Sabah,flowering,0201,0331,DOA Malaysia durian production guide,low,L1
+durian,Malaysia,Sabah,fruiting,0601,0831,DOA Malaysia durian production guide,medium,L1
+durian,Philippines,Davao,flower_bud,0201,0331,DA Philippines durian production guide,low,L1
+durian,Philippines,Davao,flowering,0301,0430,DA Philippines durian production guide,low,L1
+durian,Philippines,Davao,fruiting,0701,0930,DA Philippines durian production guide,medium,L1

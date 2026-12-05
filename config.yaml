@@ -1,0 +1,179 @@
+# 农业病虫害识别与智能预警系统 - 中央配置（v3）
+# 依据《实施规格书 v3》§4.0；所有阈值/参数运行时读取本文件，代码不写死。
+project:
+  name: agri_monitor
+  data_version: v2.0-20261102
+  model_version: T1_s20261031
+paths:
+  hdfs_root: hdfs://master:9000
+  manifest: /data/raw/FROZEN_MANIFEST.csv
+  hdfs_manifest: /data/raw/HDFS_MANIFEST.csv
+  images: /data/raw/images
+  models: /data/models
+  processed: /data/processed
+  tables: /data/tables
+  local_project: /opt/agri_project
+  local_images: /opt/agri_project/data/images
+  local_models: /opt/agri_project/models
+  local_metadata: /opt/agri_project/data/SIMULATED_METADATA.csv
+  outputs: /opt/agri_project/outputs
+  webhdfs: master:9870
+  table_data: /data/tables
+  local_tables: /opt/agri_project/outputs/tables
+model:
+  torchscript: /data/models/resnet18_t1.pt
+  ood_stats: /data/models/ood_stats.npz
+  classes_json: /data/models/classes.json
+  num_classes: 5
+  input_size: 224
+  preprocess: resize240-center224-imagenet
+  seeds: [20261031, 1, 2]
+  temperature: [1.005516, 1.030856, 0.899561]
+# 多作物配置（v5 新增）
+crops:
+  durian:
+    capabilities: { timeline: true }
+    name: 榴莲
+    enabled: true
+    model: /data/models/resnet18_t1.pt
+    classes_json: /data/models/classes.json
+    ood_stats: /data/models/ood_stats.npz
+    classes:
+      algal: {zh: 藻斑病(algal), en: algal, type: disease}
+      allocaridara: {zh: 木虱(allocaridara), en: allocaridara, type: pest}
+      blight: {zh: 叶枯病(blight), en: blight, type: disease}
+      healthy: {zh: 健康(healthy), en: healthy, type: healthy}
+      phomopsis: {zh: 拟茎点霉病(phomopsis), en: phomopsis, type: disease}
+  durian_field:
+    capabilities: { timeline: false }
+    name: 榴莲·田间10类
+    enabled: true
+    model: models/field_probe/dinov2_vits14_518.pt
+    model_version: field_probe_dinov2_shot30
+    triage:
+      auto_conf: 0.500597
+      reject_conf: 0.0
+      ood_threshold: null
+    note: DINOv2 冻结特征 + 线性探针；越南 Vinh Long 真实果园 10 类；不含严重度与地块聚合
+    classes:
+      anthracnose_disease: {zh: 炭疽病(anthracnose), en: anthracnose_disease, type: disease}
+      canker_disease: {zh: 溃疡病(canker), en: canker_disease, type: disease}
+      fruit_rot: {zh: 果腐病(fruit_rot), en: fruit_rot, type: disease}
+      mealybug_infestation: {zh: 粉蚧(mealybug), en: mealybug_infestation, type: pest}
+      pink_disease: {zh: 粉红病(pink), en: pink_disease, type: disease}
+      sooty_mold: {zh: 煤烟病(sooty_mold), en: sooty_mold, type: disease}
+      stem_blight: {zh: 茎枯病(stem_blight), en: stem_blight, type: disease}
+      "stem_cracking_ gummosis": {zh: 茎裂流胶(stem_cracking), en: stem_cracking_ gummosis, type: disease}
+      thrips_disease: {zh: 蓟马(thrips), en: thrips_disease, type: pest}
+      yellow_leaf: {zh: 黄叶病(yellow_leaf), en: yellow_leaf, type: disease}
+  rice:
+    capabilities: { timeline: false }
+    name: 水稻
+    enabled: true
+    model: /data/models/rice/resnet18_rice.pt
+    classes_json: /data/models/rice/classes.json
+    ood_stats: /data/models/rice/ood_stats_rice.npz
+    advice: data/rice/rice_advice.json
+    model_version: T1_rice_s20261031
+    triage:
+      auto_conf: 0.92
+      reject_conf: 0.5
+      ood_threshold: 1.2300411363632908
+    classes:
+      bacterial_leaf_blight: {zh: 白叶枯病(bacterial_leaf_blight), en: bacterial_leaf_blight, type: disease}
+      bacterial_leaf_streak: {zh: 细菌性条斑病(bacterial_leaf_streak) TODO待核, en: bacterial_leaf_streak, type: disease}
+      bacterial_panicle_blight: {zh: 细菌性穗枯病(bacterial_panicle_blight), en: bacterial_panicle_blight, type: disease, diagnosable_from_leaf: false, required_organ: panicle}
+      blast: {zh: 稻瘟病(blast), en: blast, type: disease}
+      brown_spot: {zh: 稻胡麻斑病(brown_spot), en: brown_spot, type: disease}
+      healthy: {zh: 健康(healthy), en: healthy, type: healthy}
+      leaf_tip_blight: {zh: 叶尖枯病(leaf_tip_blight) TODO待核, en: leaf_tip_blight, type: disease}
+      narrow_brown_spot: {zh: 稻窄条斑病(narrow_brown_spot), en: narrow_brown_spot, type: disease}
+      rice_hispa: {zh: 稻铁甲虫(rice_hispa), en: rice_hispa, type: pest}
+      sheath_blight: {zh: 稻纹枯病(sheath_blight), en: sheath_blight, type: disease, diagnosable_from_leaf: false, required_organ: sheath}
+      stem_borer: {zh: 螟虫枯心(stem_borer), en: stem_borer, type: pest, diagnosable_from_leaf: false, required_organ: stem}
+      tungro: {zh: 东格鲁病(tungro), en: tungro, type: disease}
+  dragonfruit:
+    name: 火龙果
+    enabled: true
+    capabilities: { timeline: false }
+    model: /data/models/dragonfruit/resnet18_dragonfruit.pt
+    classes_json: /data/models/dragonfruit/classes.json
+    ood_stats: /data/models/dragonfruit/ood_stats_dragonfruit.npz
+    model_version: T1_dragonfruit_sample_v1
+    note: "健康状态判别（叶/果 × 健康/异常），非病害类别；抽样规模原型（每类约 80 张）"
+    triage: { auto_conf: 0.70, reject_conf: 0.45, ood_threshold: 4.877106 }
+    classes:
+      healthy_leaf: {zh: 健康叶片, en: healthy_leaf, type: healthy}
+      abnormal_leaf: {zh: 异常叶片, en: abnormal_leaf, type: disease}
+      healthy_fruit: {zh: 健康果实, en: healthy_fruit, type: healthy}
+      abnormal_fruit: {zh: 异常果实, en: abnormal_fruit, type: disease}
+
+triage:
+  auto_conf: 0.69
+  reject_conf: 0.5
+  ood_threshold: 864.1083522415169
+aggregation:
+  time_window: 1d
+prediction:
+  horizon_days: 7
+  train_days: 90
+  baseline_days: 30
+  method: arima
+  ewma_alpha: 0.3
+  alert_sigma: 3.0
+  alert_hard_threshold: 0.15
+  baseline_smooth_days: 7
+  alert_persist_steps: 1
+  cooldown_days: 3
+m1:
+  seed: 42
+  n_fields: 10
+  n_days: 120
+  n_normal: 8
+  n_outbreak: 2
+  baseline_rate: 0.05
+  outbreak_peak: 0.40
+  outbreak_rise_end_day: 60
+  outbreak_decline_end_day: 120
+  poisson_lambda: 15
+  n_regions: 2
+  n_devices: 5
+  start_date: "2026-06-01"
+spark:
+  master: spark://master:7077
+  executor_memory: 1g
+  executor_cores: 1
+# 智能预警助手（LLM 只做「结构化结果 → 人话」的解释层，不参与判断）
+# endpoint 需为 OpenAI 兼容 /chat/completions；留空则只用模板解释（功能不瘫痪）。
+# 密钥不写在本文件：用 api_key_env 指向环境变量，或临时在部署环境里 export。
+assistant:
+  enabled: true
+  endpoint: ""
+  model: ""
+  api_key_env: AGRI_LLM_API_KEY
+  api_key: ""
+  timeout_s: 12
+  max_tokens: 260
+  temperature: 0.2            # 浮点；# 前必须有空格（否则 YAML 解析成字符串）
+# R4/S2 气象输入：环境卡片 + 巡查提示 + S2 适宜性；不进诊断风险矩阵/观测门槛/训练；
+# 告警等级仍由诊断证据决定，S2 只作前置信号之一（D8 收窄版，见 SSOT §15.3）。
+# 数据源 Open-Meteo（免费、免密钥、返回 Access-Control-Allow-Origin: *，署名 CC-BY 4.0）。
+# fields 的 GPS 为演示用模拟坐标（region_A/B 各 5 块，覆盖东盟热带主产区），
+# 标注 simulated；接真实地块档案后替换为档案 GPS。
+weather:
+  enabled: true
+  interval_hours: 24          # 服务端日任务抓取周期（小时）
+  past_days: 7                # 历史 7 天（叶面湿润代理/滚动特征）
+  forecast_days: 7            # 未来 7 天（S2 适宜性窗口；与 NARO 潜伏期折算一致）
+  note: "真实东盟产区中心坐标（非地块 GPS）；接入地块档案后按档案坐标替换"
+  fields:
+    field_01: { lat: 10.53,  lng: 106.41, region: region_A }   # 越南隆安（水稻，真实坐标）
+    field_02: { lat: 10.03,  lng: 105.78, region: region_A }   # 越南芹苴（水稻，真实坐标）
+    field_03: { lat: 20.45,  lng: 106.33, region: region_A }   # 越南太平（水稻，真实坐标）
+    field_04: { lat: 14.47,  lng: 100.12, region: region_A }   # 泰国素攀武里（水稻，真实坐标）
+    field_05: { lat: 15.58,  lng: 120.97, region: region_A }   # 菲律宾新怡诗夏（水稻，真实坐标）
+    field_06: { lat: 6.12,   lng: 100.37, region: region_B }   # 马来西亚吉打（水稻，真实坐标）
+    field_07: { lat: 10.60,  lng: 106.20, region: region_B }   # 越南隆安（榴莲园，真实坐标）
+    field_08: { lat: 10.10,  lng: 105.90, region: region_B }   # 越南芹苴（榴莲园，真实坐标）
+    field_09: { lat: 11.09,  lng: 108.10, region: region_B }   # 越南平顺（火龙果，真实坐标）
+    field_10: { lat: 9.78,   lng: 106.70, region: region_B }   # 越南九龙江（火龙果，真实坐标）

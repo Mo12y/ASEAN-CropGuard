@@ -1,0 +1,25 @@
+class,crop,t_min,t_opt,t_max,rh_min,wet_required,wet_min_hours,r_d,incubation_days,evidence,source
+rice_blast,rice,15,25,32,90,True,12,0.08,5,strong,IRRI RKB rice blast; FAO rice blast fact sheet
+rice_bacterial_leaf_blight,rice,20,28,35,80,True,6,0.09,5,strong,IRRI Rice Knowledge Bank disease fact sheets; Mew 1987
+rice_bacterial_leaf_streak,rice,20,28,35,80,True,6,0.085,5,strong,IRRI Rice Knowledge Bank disease fact sheets; Ou 1985
+rice_bacterial_panicle_blight,rice,20,28,36,80,True,6,0.08,6,strong,IRRI Rice Knowledge Bank disease fact sheets
+rice_brown_spot,rice,15,25,35,85,True,8,0.06,7,strong,IRRI Rice Knowledge Bank disease fact sheets; Ou 1985
+rice_leaf_tip_blight,rice,20,27,35,80,False,0,0.045,8,weak,IRRI Rice Knowledge Bank disease fact sheets
+rice_narrow_brown_spot,rice,20,28,35,85,True,8,0.06,7,strong,IRRI Rice Knowledge Bank disease fact sheets
+rice_sheath_blight,rice,20,28,35,85,True,8,0.07,5,strong,IRRI Rice Knowledge Bank disease fact sheets; Ou 1985
+rice_tungro,rice,20,27,35,70,False,0,0.05,15,weak,IRRI RKB tungro (vector-mediated)
+coffee_rust,coffee,15,22,30,85,True,6,0.0225,25,strong,Avelino et al. 2015 coffee rust review; Cenicafe
+coffee_cercospora,coffee,18,24,32,85,True,8,0.045,20,strong,Cenicafe coffee leaf rust spot; literature
+coffee_phoma,coffee,18,25,32,90,True,8,0.05,15,strong,Cenicafe coffee anthracnose; literature
+coffee_leaf_miner,coffee,18,26,35,60,False,0,0.04,14,weak,CABI PlantwisePlus fact sheet: coffee leaf miner
+banana_sigatoka,banana,20,26,32,90,True,12,0.055,18,strong,Marin et al. 2003 black Sigatoka; FAO banana IPM
+banana_cordana,banana,20,26,32,85,True,8,0.05,15,weak,FAO banana leaf spot fact sheet
+banana_pestalotiopsis,banana,20,26,32,85,True,8,0.05,15,weak,FAO banana leaf spot fact sheet
+durian_algal,durian,20,26,32,90,True,12,0.05,20,weak,Ooi 1990 durian diseases; DOA Malaysia durian guide
+durian_blight,durian,20,25,32,90,True,8,0.07,10,strong,Ooi 1990 durian diseases; DOA Malaysia durian guide; FAO Phytophthora
+durian_colletotrichum,durian,20,27,35,85,True,8,0.06,12,strong,Ooi 1990 durian diseases; DOA Malaysia durian guide
+durian_phomopsis,durian,20,27,35,85,True,8,0.055,14,weak,Ooi 1990 durian diseases; DOA Malaysia durian guide
+durian_rhizoctonia,durian,20,28,35,80,True,6,0.045,15,weak,Ooi 1990 durian diseases; DOA Malaysia durian guide
+durian_psyllid,durian,20,28,35,60,False,0,0.045,14,weak,CABI PlantwisePlus fact sheet: durian psyllid
+durian_leaf_hopper_damage,durian,20,28,35,60,False,0,0.04,12,weak,CABI PlantwisePlus fact sheet: leafhopper
+durian_allocaridara_mite,durian,22,29,36,50,False,0,0.04,10,weak,CABI PlantwisePlus fact sheet: spider mite

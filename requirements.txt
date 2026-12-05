@@ -1,0 +1,19 @@
+# 部署环境依赖（版本取自 master `/opt/miniconda3/envs/bigdata`，2026-11-06 冻结）
+# 本地 Windows 开发环境的版本与此表不同（例如 fastapi 0.138 / pandas 2.3 / numpy 2.3），
+# 本文件描述的是「master 运行时」；升级依赖请先跑 tests/ 再部署。
+numpy==2.4.6
+pandas==3.1.0
+pyarrow==26.0.0
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+fastapi==0.162.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.2
+statsmodels==0.15.0
+scikit-learn==1.9.1
+PyYAML==6.0.3
+Jinja2==3.1.6
+python-multipart==0.0.33
+pytest==9.2.0
+requests==2.34.2
+joblib==1.6.0

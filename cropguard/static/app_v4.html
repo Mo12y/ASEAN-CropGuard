@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>东盟农卫 CropGuard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%231b2a22'/%3E%3Cpath d='M5 19c0-8 4-13 14-14 1 10-4 15-11 15' fill='none' stroke='%23f4f0e4' stroke-width='1.7'/%3E%3Cpath d='M5 19c2-5 5-8 10-10' fill='none' stroke='%23f4f0e4' stroke-width='1.7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/v4/app.css?v=20261204h">
+<link rel="stylesheet" href="/static/v4/diagnose.css">
+</head>
+<body>
+
+<!-- ============================================================ 登录 -->
+<div class="login" id="login">
+  <div class="login-grid" aria-hidden="true"></div>
+  <main class="login-stage">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 19c0-8 4-13 14-14 1 10-4 15-11 15"/><path d="M5 19c2-5 5-8 10-10"/></svg>
+        </span>
+        <div>
+          <div class="login-name" data-i18n="brand">东盟农卫</div>
+          <div class="login-sub">CropGuard</div>
+        </div>
+      </div>
+
+      <form id="loginForm" autocomplete="on">
+        <label class="lfield"><span data-i18n="account">账号</span>
+          <input class="inp" id="loginUser" type="text" autocomplete="username" spellcheck="false" data-i18n-ph="account_ph" placeholder="用户名">
+        </label>
+        <label class="lfield"><span data-i18n="password">密码</span>
+          <input class="inp" id="loginPass" type="password" autocomplete="current-password" data-i18n-ph="password_ph" placeholder="密码">
+        </label>
+        <button class="btn primary block" id="loginBtn" type="submit" data-i18n="login">登录</button>
+        <div class="login-msg" id="loginMsg"></div>
+      </form>
+
+      <form id="registerForm" class="hidden" autocomplete="off">
+        <label class="lfield"><span data-i18n="account">账号</span>
+          <input class="inp" id="regUser" type="text" spellcheck="false" data-i18n-ph="reg_account_ph" placeholder="3–18 位字母或数字">
+        </label>
+        <label class="lfield"><span data-i18n="password">密码</span>
+          <input class="inp" id="regPass" type="password" data-i18n-ph="reg_password_ph" placeholder="至少 6 位">
+        </label>
+        <label class="lfield"><span data-i18n="nickname">称呼</span>
+          <input class="inp" id="regName" type="text" data-i18n-ph="nickname_ph" placeholder="姓名或作业队（选填）">
+        </label>
+        <button class="btn primary block" id="registerBtn" type="submit" data-i18n="register">注册</button>
+        <div class="login-msg" id="registerMsg"></div>
+        <div class="login-switch"><button type="button" class="link" id="toLogin" data-i18n="back_login">已有账号，返回登录</button></div>
+      </form>
+
+      <div class="login-switch" id="toRegisterWrap"><button type="button" class="link" id="toRegister" data-i18n="to_register">注册账号</button></div>
+    </div>
+    <p class="login-foot">东盟农卫 CropGuard | 东盟农作物病虫害识别与预警系统 | 2026</p>
+  </main>
+</div>
+
+<!-- ============================================================ 壳层 -->
+<div class="app hidden" id="shell">
+  <aside class="rail" id="rail">
+    <div class="rail-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 19c0-8 4-13 14-14 1 10-4 15-11 15"/><path d="M5 19c2-5 5-8 10-10"/></svg>
+      </span>
+      <span class="rail-name" data-i18n="brand">东盟农卫</span>
+    </div>
+    <nav class="rail-nav" id="nav">
+      <div class="nav-group" data-i18n="g_diagnose">识别</div>
+      <a href="#/diagnose" data-page="diagnose" data-roles="admin,analyst,field" data-i18n="nav_diagnose">识别预警</a>
+      <a href="#/cases" data-page="cases" data-roles="admin,analyst,field" data-i18n="nav_cases">识别记录</a>
+      <div class="nav-group" data-i18n="g_monitor">数据</div>
+      <a href="#/situation" data-page="situation" data-roles="admin" data-i18n="nav_situation">数据管理</a>
+      <a href="#/audit" data-page="audit" data-roles="admin" data-i18n="nav_audit">知识覆盖</a>
+      <div class="nav-group" data-i18n="g_admin">系统</div>
+      <a href="#/models" data-page="models" data-roles="admin" data-i18n="nav_models">模型评估</a>
+      <a href="#/admin" data-page="admin" data-roles="admin" data-i18n="nav_admin">系统管理</a>
+    </nav>
+    <div class="rail-foot"><span id="railOrg">—</span></div>
+  </aside>
+
+  <div class="stage">
+    <header class="strip">
+      <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+      <div class="crumb"><b id="crumbPage">预警态势</b></div>
+      <div class="strip-right">
+        <div class="pop-wrap">
+          <button class="ghost lang-btn" id="langBtn" aria-haspopup="true">中文</button>
+          <div class="menu-pop hidden" id="langMenu">
+            <button data-lang="zh">中文</button>
+            <button data-lang="en">English</button>
+            <button data-lang="vi">Tiếng Việt</button>
+            <button data-lang="th">ไทย</button>
+            <button data-lang="id">Bahasa Indonesia</button>
+            <button data-lang="ms">Bahasa Melayu</button>
+          </div>
+        </div>
+        <button class="ghost" id="refreshBtn" data-i18n="refresh">刷新</button>
+        <span class="clock" id="clock">--:--</span>
+        <div class="pop-wrap">
+          <button class="user-btn" id="userBtn" aria-haspopup="true">
+            <span class="avatar" id="userAvatar">—</span>
+            <span class="user-name" id="userChip">—</span>
+          </button>
+          <div class="menu-pop user-pop hidden" id="userMenu">
+            <div class="up-head"><b id="upName">—</b><span id="upRole">—</span></div>
+            <div class="up-row"><span data-i18n="account">账号</span><b id="upUser">—</b></div>
+            <div class="up-row"><span data-i18n="province">省/州</span><b id="upOrg">—</b></div>
+            <button id="logoutBtn" data-i18n="logout">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="canvas" id="main"></main>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay"></div>
+<aside class="drawer hidden" id="drawer" aria-live="polite"></aside>
+<div class="modal-wrap hidden" id="modalWrap"></div>
+<div class="toasts" id="toasts"></div>
+
+<script src="/static/v4/vendor/echarts.min.js"></script>
+<script src="/static/v4/i18n.js?v=20261204h"></script>
+<script src="/static/v4/core.js?v=20261204h"></script>
+<script src="/static/v4/pages.js?v=20261204h"></script>
+</body>
+</html>

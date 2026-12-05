@@ -1,0 +1,6 @@
+{
+  "version": "agg-v1",
+  "high": 0.66,
+  "medium": 0.33,
+  "note": "仅管理端 05 对象聚合分档，不参与用户风险等级；与 app.db 的 admin_aggregation_* 同值。"
+}

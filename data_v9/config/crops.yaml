@@ -1,0 +1,34 @@
+# §14.3 作物注册表：四种作物，代码里不再写 if crop == "rice" 这类分支。
+# 字段说明：
+#   name              内部键（与 disease_params.crop、site_registry.crop 对齐）
+#   display           界面显示名（中/英）
+#   disease_params    病种参数来源（data_v9/labels/disease_params.csv）
+#   calendar          物候窗口来源（data_v9/labels/crop_calendar.csv）
+#   default_horizon   诊断页默认预报窗口（天）
+#   recognition_model 识别模型包标识（与模型台账一致）
+version: crops_v1
+crops:
+  - name: rice
+    display: { zh: 水稻, en: Rice }
+    disease_params: data_v9/labels/disease_params.csv
+    calendar: data_v9/labels/crop_calendar.csv
+    default_horizon: 14
+    recognition_model: rice_asean_v9
+  - name: durian
+    display: { zh: 榴莲, en: Durian }
+    disease_params: data_v9/labels/disease_params.csv
+    calendar: data_v9/labels/crop_calendar.csv
+    default_horizon: 14
+    recognition_model: durian_asean_v9
+  - name: banana
+    display: { zh: 香蕉, en: Banana }
+    disease_params: data_v9/labels/disease_params.csv
+    calendar: data_v9/labels/crop_calendar.csv
+    default_horizon: 14
+    recognition_model: banana_asean_v9
+  - name: coffee
+    display: { zh: 咖啡, en: Coffee }
+    disease_params: data_v9/labels/disease_params.csv
+    calendar: data_v9/labels/crop_calendar.csv
+    default_horizon: 14
+    recognition_model: coffee_asean_v9

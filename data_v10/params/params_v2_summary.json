@@ -1,0 +1,47 @@
+{
+  "job": "s20b_params_v2",
+  "classes": 63,
+  "base_classes": 24,
+  "extended_classes": 39,
+  "param_basis": {
+    "literature": 41,
+    "proxy_mapping": 17,
+    "no_epidemic": 5
+  },
+  "evidence": {
+    "weak": 40,
+    "strong": 18,
+    "none": 5
+  },
+  "no_epidemic_beta_zero": true,
+  "zero_train_classes": [
+    "xd_durian_anthracnose",
+    "xd_durian_canker",
+    "xd_durian_fruit_rot",
+    "xd_durian_mealybug_infestation",
+    "xd_durian_pink_disease",
+    "xd_durian_sooty_mold",
+    "xd_durian_stem_blight",
+    "xd_durian_stem_cracking_gummosis",
+    "xd_durian_thrips_disease",
+    "xd_durian_yellow_leaf"
+  ],
+  "theta_range": [
+    0.02074,
+    0.999793
+  ],
+  "beta_range": [
+    0.0,
+    0.03476
+  ],
+  "duplicate_disease_classes": [
+    [
+      "durian_pink_disease",
+      "xd_durian_pink_disease"
+    ],
+    [
+      "durian_psyllid",
+      "durian_psyllid_damage"
+    ]
+  ]
+}

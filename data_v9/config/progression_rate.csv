@@ -1,0 +1,15 @@
+crop,disease,rate,k_saturation,band
+rice,rice_blast,0.15,0.90,fast
+rice,rice_bacterial_leaf_blight,0.14,0.92,fast
+rice,rice_bacterial_panicle_blight,0.13,0.90,fast
+rice,rice_sheath_blight,0.13,0.90,fast
+rice,rice_leaf_tip_blight,0.12,0.88,fast
+rice,rice_bacterial_leaf_streak,0.10,0.85,medium
+rice,rice_brown_spot,0.09,0.80,medium
+rice,rice_narrow_brown_spot,0.08,0.78,medium
+rice,rice_tungro,0.07,0.75,slow
+durian,durian_blight,0.14,0.90,fast
+durian,durian_colletotrichum,0.12,0.88,fast
+durian,durian_rhizoctonia,0.11,0.85,medium
+durian,durian_phomopsis,0.09,0.82,medium
+durian,durian_algal,0.08,0.80,medium

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Runtime data and model weights
+data/
+data_v3/
+data_v4/
+data_v5/
+data_v9/*
+!data_v9/config/
+!data_v9/config/**
+!data_v9/labels/
+!data_v9/labels/crop_calendar.csv
+!data_v9/labels/region_calendar.csv
+!data_v9/labels/disease_params.csv
+data_v10/*
+!data_v10/params/
+!data_v10/params/**
+models_v9/*
+!models_v9/.gitkeep
+models_v10/*
+!models_v10/.gitkeep
+models_v2/
+models_v3/
+models_v4/
+models_v5/
+logs/
+tmp*/
+outputs/
+uploads/
+_uploads/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+# 开发/测试环境依赖（= 运行时依赖 + 测试客户端）
+# 运行时依赖见 requirements.txt；本文件只补充跑 tests/ 所需、但 master 运行时不安装的包。
+#   httpx2: starlette TestClient 的硬依赖（缺它会直接 RuntimeError，无法收集测试）
+# 生成锁定文件：
+#   uv pip compile requirements-dev.txt --generate-hashes --index-strategy unsafe-best-match \
+#       --python-version 3.13 -o requirements-dev.lock
+# 安装（需校验哈希）：
+#   uv pip install -r requirements-dev.lock --require-hashes --index-strategy unsafe-best-match
+-r requirements.txt
+httpx2==2.16.0
